@@ -1,0 +1,493 @@
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#060818;
+
+    color:#fff;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    position:relative;
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#101828;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:linear-gradient(180deg,#00d4ff,#6a5cff);
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#00ffff;
+}
+
+/* ===========================
+   ANIMATED BACKGROUND
+=========================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-2;
+
+    background:linear-gradient(-45deg,
+    #050816,
+    #0f172a,
+    #111827,
+    #3b0764);
+
+    background-size:400% 400%;
+
+    animation:bgMove 15s ease infinite;
+
+}
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* ===========================
+   GLOWING CIRCLES
+=========================== */
+
+.circle{
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(60px);
+
+opacity:.35;
+
+animation:float 18s linear infinite;
+
+}
+
+.c1{
+
+width:250px;
+
+height:250px;
+
+background:#00e5ff;
+
+top:5%;
+
+left:5%;
+
+}
+
+.c2{
+
+width:350px;
+
+height:350px;
+
+background:#7c4dff;
+
+bottom:5%;
+
+right:8%;
+
+animation-duration:22s;
+
+}
+
+.c3{
+
+width:180px;
+
+height:180px;
+
+background:#00ff99;
+
+top:55%;
+
+left:45%;
+
+animation-duration:15s;
+
+}
+
+.c4{
+
+width:300px;
+
+height:300px;
+
+background:#ff00aa;
+
+top:20%;
+
+right:20%;
+
+animation-duration:20s;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px) translateX(0px);
+
+}
+
+25%{
+
+transform:translateY(-40px) translateX(40px);
+
+}
+
+50%{
+
+transform:translateY(20px) translateX(-30px);
+
+}
+
+75%{
+
+transform:translateY(-20px) translateX(20px);
+
+}
+
+100%{
+
+transform:translateY(0px) translateX(0px);
+
+}
+
+}
+
+/* ===========================
+   GLASS EFFECT
+=========================== */
+
+.glass{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.15);
+
+border-radius:20px;
+
+box-shadow:
+
+0 8px 32px rgba(0,0,0,.35),
+
+0 0 15px rgba(0,255,255,.08);
+
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:20px 40px;
+
+margin:20px;
+
+position:sticky;
+
+top:15px;
+
+z-index:1000;
+
+}
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.logo i{
+
+font-size:35px;
+
+color:#00e5ff;
+
+text-shadow:0 0 15px cyan;
+
+}
+
+.logo h1{
+
+font-size:30px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+}
+
+/* ===========================
+   HEADER BUTTONS
+=========================== */
+
+.header-buttons{
+
+display:flex;
+
+gap:15px;
+
+}
+
+.header button{
+
+padding:12px 22px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-size:15px;
+
+font-weight:600;
+
+color:white;
+
+background:linear-gradient(135deg,#00d4ff,#6a5cff);
+
+transition:.35s;
+
+box-shadow:0 0 15px rgba(0,212,255,.3);
+
+}
+
+.header button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+
+0 0 20px cyan,
+
+0 0 35px #00d4ff;
+
+}
+
+/* ===========================
+   DASHBOARD
+=========================== */
+
+.dashboard{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+gap:25px;
+
+padding:20px;
+
+}
+
+.card{
+
+padding:25px;
+
+transition:.35s;
+
+cursor:pointer;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+top:-60px;
+
+right:-60px;
+
+width:140px;
+
+height:140px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:50%;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px) scale(1.02);
+
+box-shadow:
+
+0 0 25px rgba(0,255,255,.3);
+
+}
+
+.card h3{
+
+font-size:16px;
+
+color:#cfd8dc;
+
+font-weight:500;
+
+margin-bottom:12px;
+
+}
+
+.card h2{
+
+font-size:34px;
+
+font-weight:700;
+
+color:#00ffff;
+
+text-shadow:0 0 10px cyan;
+
+}
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+
+.container{
+
+width:95%;
+
+margin:auto;
+
+display:flex;
+
+flex-direction:column;
+
+gap:30px;
+
+padding-bottom:60px;
+
+}
+
+/* ===========================
+   SECTION TITLE
+=========================== */
+
+section{
+
+padding:30px;
+
+}
+
+section h2{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin-bottom:25px;
+
+font-size:24px;
+
+color:#00ffff;
+
+}
+
+section h2 i{
+
+font-size:22px;
+
+}
+
+/* ===========================
+   COMMON GRID
+=========================== */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+}

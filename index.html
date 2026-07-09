@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Billing System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!-- Background -->
+<div class="background">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+    <div class="circle c4"></div>
+</div>
+
+<!-- Header -->
+<header class="header glass">
+
+    <div class="logo">
+        <i class="fa-solid fa-receipt"></i>
+        <h1>Smart Billing System</h1>
+    </div>
+
+    <div class="header-buttons">
+        <button id="newInvoice">
+            <i class="fa-solid fa-file-circle-plus"></i>
+            New
+        </button>
+
+        <button id="saveInvoice">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save
+        </button>
+
+        <button id="printInvoice">
+            <i class="fa-solid fa-print"></i>
+            Print
+        </button>
+    </div>
+
+</header>
+
+<!-- Dashboard -->
+
+<section class="dashboard">
+
+    <div class="card glass">
+        <h3>Total Bills</h3>
+        <h2 id="billCount">0</h2>
+    </div>
+
+    <div class="card glass">
+        <h3>Today's Sales</h3>
+        <h2 id="todaySales">₹0</h2>
+    </div>
+
+    <div class="card glass">
+        <h3>Total Revenue</h3>
+        <h2 id="totalRevenue">₹0</h2>
+    </div>
+
+    <div class="card glass">
+        <h3>Items Sold</h3>
+        <h2 id="itemsSold">0</h2>
+    </div>
+
+</section>
+
+<!-- Main Container -->
+
+<div class="container">
+
+<!-- Customer Details -->
+
+<section class="glass customer">
+
+<h2>
+<i class="fa-solid fa-user"></i>
+Customer Information
+</h2>
+
+<div class="grid">
+
+<input type="text" id="customerName" placeholder="Customer Name">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="text" id="invoiceNo" readonly>
+
+<input type="date" id="date">
+
+<input type="time" id="time">
+
+<textarea id="address" placeholder="Customer Address"></textarea>
+
+</div>
+
+</section>
+
+<!-- Product Section -->
+
+<section class="glass">
+
+<div class="product-header">
+
+<h2>
+<i class="fa-solid fa-cart-shopping"></i>
+Products
+</h2>
+
+<button id="addRow">
+<i class="fa-solid fa-plus"></i>
+Add Item
+</button>
+
+</div>
+
+<div class="table-container">
+
+<table id="productTable">
+
+<thead>
+
+<tr>
+
+<th>Product</th>
+
+<th>Category</th>
+
+<th>Qty</th>
+
+<th>Price</th>
+
+<th>Discount %</th>
+
+<th>GST %</th>
+
+<th>Total</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tbody">
+
+<tr>
+
+<td>
+
+<input list="products" class="product">
+
+<datalist id="products">
+
+<option>Rice</option>
+<option>Sugar</option>
+<option>Milk</option>
+<option>Bread</option>
+<option>Tea</option>
+<option>Coffee</option>
+<option>Oil</option>
+<option>Soap</option>
+<option>Shampoo</option>
+<option>Cold Drinks</option>
+<option>Vegetables</option>
+<option>Snacks</option>
+
+</datalist>
+
+</td>
+
+<td>
+
+<select>
+
+<option>Grocery</option>
+
+<option>Food</option>
+
+<option>Beverage</option>
+
+<option>Household</option>
+
+<option>Other</option>
+
+</select>
+
+</td>
+
+<td>
+<input type="number" class="qty" value="1">
+</td>
+
+<td>
+<input type="number" class="price" value="0">
+</td>
+
+<td>
+
+<select class="discount">
+
+<option>0</option>
+<option>5</option>
+<option>10</option>
+<option>15</option>
+<option>20</option>
+<option>25</option>
+
+</select>
+
+</td>
+
+<td>
+
+<select class="gst">
+
+<option>0</option>
+<option>5</option>
+<option>12</option>
+<option>18</option>
+<option>28</option>
+
+</select>
+
+</td>
+
+<td class="total">₹0</td>
+
+<td>
+
+<button class="delete">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- Billing Summary -->
+
+<section class="glass summary">
+
+<h2>
+<i class="fa-solid fa-calculator"></i>
+Billing Summary
+</h2>
+
+<div class="summary-grid">
+
+<div>
+<span>Subtotal</span>
+<h3 id="subtotal">₹0</h3>
+</div>
+
+<div>
+<span>Discount</span>
+<h3 id="discountTotal">₹0</h3>
+</div>
+
+<div>
+<span>GST</span>
+<h3 id="gstTotal">₹0</h3>
+</div>
+
+<div>
+<span>Grand Total</span>
+<h3 id="grandTotal">₹0</h3>
+</div>
+
+<div>
+<span>Round Off</span>
+<h3 id="roundOff">₹0</h3>
+</div>
+
+<div>
+<span>Net Payable</span>
+<h2 id="netPayable">₹0</h2>
+</div>
+
+</div>
+
+</section>
+
+<!-- Payment -->
+
+<section class="glass payment">
+
+<h2>
+<i class="fa-solid fa-money-bill-wave"></i>
+Payment
+</h2>
+
+<div class="grid">
+
+<select id="paymentMethod">
+
+<option>Cash</option>
+
+<option>UPI</option>
+
+<option>Card</option>
+
+<option>Bank Transfer</option>
+
+<option>Wallet</option>
+
+</select>
+
+<select id="paymentStatus">
+
+<option>Paid</option>
+
+<option>Pending</option>
+
+<option>Partial</option>
+
+</select>
+
+<input type="number"
+id="paidAmount"
+placeholder="Paid Amount">
+
+<input type="number"
+id="dueAmount"
+placeholder="Due Amount"
+readonly>
+
+</div>
+
+</section>
+
+<!-- Invoice History -->
+
+<section class="glass history">
+
+<h2>
+<i class="fa-solid fa-clock-rotate-left"></i>
+Invoice History
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Invoice</th>
+
+<th>Customer</th>
+
+<th>Date</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="historyTable">
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<!-- Toast -->
+
+<div id="toast"></div>
+
+<!-- Loading -->
+
+<div id="loader">
+
+<div class="spinner"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
